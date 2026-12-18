@@ -19,7 +19,11 @@ from data.data import *
 from tensorflow.keras.callbacks import ModelCheckpoint, ReduceLROnPlateau
 from tensorflow.keras.layers import MaxPooling1D, Flatten, GlobalAveragePooling1D, Conv1D
 from tensorflow.keras.optimizers import Adam
-from cnn, lst, gru, snn_lstm, cnn_gru import *
+from models.cnn import *
+from models.lstm import *
+from models.gru import *
+from models.cnn_lstm import *
+from models.cnn_gru import *
 
 def model_fit():
     GRU_history = GRU_model.fit(Xtrain, Ytrain,

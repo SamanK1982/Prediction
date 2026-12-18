@@ -1,53 +1,64 @@
-# Real-Time Bitcoin Price Prediction using Hybrid 2D-CNNLSTM Model
+# Real-Time Bitcoin Price Prediction with a Hybrid 2D-CNN LSTM Model
 
-The code repository for "Real-Time Bitcoin Price Prediction using Hybrid 2D-CNNLSTM Model" [paper](https://ieeexplore.ieee.org/abstract/document/10139275/) (ICWR 2023). If you use any content of this repo for your work, please cite the following bib entry:
-  
-    @inproceedings{
-        10139275,
-        author={Kazeminia, Saman and Sajedi, Hedieh and Arjmand, Masoud},
-        booktitle={2023 9th International Conference on Web Research (ICWR)}, 
-        title={Real-Time Bitcoin Price Prediction Using Hybrid 2D-CNN LSTM Model}, 
-        year={2023},
-        pages={173-178},
-        doi={10.1109/ICWR57742.2023.10139275}
-    }
+Code for the paper **"Real-Time Bitcoin Price Prediction Using Hybrid 2D-CNN LSTM Model"**, published at the 2023 9th International Conference on Web Research (ICWR), IEEE.
+[Read the paper on IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/10139275/)
 
+## Overview
 
-## Real-Time Bitcoin Price Prediction using Hybrid 2D-CNNLSTM Model
+The project predicts Bitcoin's next-day closing price from historical market data. Price data is collected automatically by a web-scraping module, preprocessed into fixed-length time windows, and fed to a hybrid model that combines a 2D convolutional network (to extract local patterns across features and time) with an LSTM (to model longer-term dependencies). Hyperparameters were tuned with Optuna.
 
-Due to the growing importance of the cryptocurrency market, as well as the diversity and expansion of online trading platforms, cryptocurrency technology has piqued the curiosity of a wide range of people, from market traders to researchers and analysts. Reliable price prediction is a necessity since investors face multiple challenges including market volatility, risk management, and market complexity. Therefore, numerous studies have been done using deep learning and machine learning algorithms to demonstrate their functionality and efficiency in this area. In this paper, we employed Bitcoin historical data to make predictions for the next day's closing price using a new hybrid 2D-CNNLSTM model with OPTUNA hyperparameter tuning. The dataset used to train the model was gathered using an automated web scraping technique. With the proposed model, the R2 error achieved 0.98166 and the MAPE was 0.034. Our proposed model is compared with three different models: CNN, LSTM, and GRU. The predicted results show that the proposed hybrid model is efficient for accurately predicting bitcoin prices and reliable for supporting investors to make their informed investment decisions. Additionally, the proposed model has outperformed other commonly used algorithms, namely CNN, LSTM, and GRU in terms of R2, and MAPE. This model is also capable of performing real-time forecasting.
+The hybrid model is benchmarked against CNN, LSTM and GRU baselines, and it outperformed them on R² and MAPE:
 
+| Metric | Hybrid 2D-CNN LSTM |
+|--------|--------------------|
+| R²     | 0.98166            |
+| MAPE   | 0.034              |
 
-## Results
-<img src='results/tbl3.png' style="align-self: center" width='450' height='100'>
-<img src='results/fig4.png' width='900' height='200'>
+See the paper for the full comparison.
 
-Please refer to our [paper](https://ieeexplore.ieee.org/abstract/document/10139275/) for detailed values.
+<img src="results/tbl3.png" width="450">
+<img src="results/fig4.png" width="900">
 
-## Prerequisites
+## Repository structure
 
-The following packages are required to run the code:
+| Folder / file | Contents |
+|---------------|----------|
+| `data/` | Web scraper (Coinbase API and Yahoo! Finance), data loading, exploration and preprocessing |
+| `models/` | Model definitions: CNN, LSTM, GRU, CNN-GRU and the hybrid CNN-LSTM |
+| `training/` | Training loop, grid search, Optuna tuning and evaluation |
+| `results/` | Figures and metrics (`metrics.csv`, error plots, prediction charts) |
+| `test.py` | Evaluates the trained models and computes metrics on the test set |
 
-- [TensorFlow](https://www.tensorflow.org/resources/libraries-extensions)
-- [TensorFlow_Keras](https://www.tensorflow.org/guide/keras)
+## Requirements
 
+- Python 3.8+
+- TensorFlow / Keras
+- pandas, NumPy, scikit-learn
+- yfinance, TA-Lib
+- Optuna
+- matplotlib, seaborn, plotly
 
+```bash
+pip install tensorflow pandas numpy scikit-learn yfinance TA-Lib optuna matplotlib seaborn plotly tqdm
+```
 
-## Dataset
-We provide the source code on three benchmark datasets, i.e., CIFAR100, CUB200 and miniImageNet. Please follow the guidelines in [CEC](https://github.com/icoz69/CEC-CVPR2021) to prepare them.
+Note: TA-Lib needs its C library installed first. See the [TA-Lib installation guide](https://github.com/TA-Lib/ta-lib-python#installation).
 
+## Citation
 
-## Code Structures and Details
-We employed web scraping to determine the start and end dates for historical data. Furthermore, it specifies the granularity parameter, which indicates daily data. Following a query to the Coinbase API, and/or the Yahoo! Finance library, which are publicly available the module browses the results and saves the price data in a list called prices. 
-Code Structures and Details
-There are five parts to the code.
-  - `data`: Data loaders and data descriptions and explorations and preprocessing.
-  - `models`: It contains the network and training protocols for the experiment.
-  - `results`: Further details and results.
-  - `training`: Training loops and modules.
-    
-## Contact 
-IIf there are any questions, please feel free to contact with the author: Saman Kazeminia (saman_kazeminia@yahoo.com). Enjoy the code.
+If you use this code, please cite:
 
+```bibtex
+@inproceedings{10139275,
+  author    = {Kazeminia, Saman and Sajedi, Hedieh and Arjmand, Masoud},
+  booktitle = {2023 9th International Conference on Web Research (ICWR)},
+  title     = {Real-Time Bitcoin Price Prediction Using Hybrid 2D-CNN LSTM Model},
+  year      = {2023},
+  pages     = {173-178},
+  doi       = {10.1109/ICWR57742.2023.10139275}
+}
+```
 
+## Contact
 
+Saman Kazeminia, saman_kazeminia@yahoo.com
